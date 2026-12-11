@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>장소별 수치 막대그래프</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      background-color: #f4f6f9;
+      color: #1e293b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .container {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+      padding: 32px;
+      width: 100%;
+      max-width: 780px;
+    }
+    .header {
+      margin-bottom: 24px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 16px;
+    }
+    h1 { font-size: 1.5rem; font-weight: 700; color: #0f172a; }
+    .chart-wrapper { position: relative; height: 380px; width: 100%; margin-bottom: 24px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: center; }
+    th, td { padding: 10px; border: 1px solid #e2e8f0; }
+    th { background-color: #f8fafc; font-weight: 600; color: #475569; }
+    td { font-weight: 500; }
+    .total-col { background-color: #f1f5f9; font-weight: 700; color: #0f172a; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>장소별 수치 현황</h1>
+    </div>
+    <div class="chart-wrapper">
+      <canvas id="barChart"></canvas>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>장소</th>
+          <th>강당</th>
+          <th>청소도구함</th>
+          <th>교실</th>
+          <th>운동장</th>
+          <th>급식실</th>
+          <th>도서관</th>
+          <th class="total-col">전체</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>수치</th>
+          <td>7</td>
+          <td>1</td>
+          <td>1</td>
+          <td>3</td>
+          <td>2</td>
+          <td>4</td>
+          <td class="total-col">18</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <script>
+    const ctx = document.getElementById('barChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['강당', '청소도구함', '교실', '운동장', '급식실', '도서관'],
+        datasets: [{
+          label: '수치',
+          data: [7, 1, 1, 3, 2, 4],
+          backgroundColor: ['#2563eb', '#94a3b8', '#94a3b8', '#60a5fa', '#93c5fd', '#3b82f6'],
+          borderRadius: 8,
+          maxBarThickness: 56
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#0f172a',
+            padding: 12,
+            callbacks: { label: (ctx) => ` 수치: ${ctx.parsed.y}` }
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { size: 13, weight: '600' }, color: '#334155' } },
+          y: { beginAtZero: true, ticks: { stepSize: 1, color: '#64748b' }, grid: { color: '#f1f5f9' } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
